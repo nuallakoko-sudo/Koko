@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Kling AI Studio</title>
+<style>
+:root{--bg:#0d0d14;--s1:#15151f;--s2:#1c1c28;--bd:#2a2a3f;--ac:#7c3aed;--cy:#06b6d4;--gn:#10b981;--rd:#ef4444;--yw:#f59e0b;--tx:#e2e8f0;--mt:#64748b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;padding-bottom:20px}
+.hdr{background:linear-gradient(135deg,#111125,#191932);border-bottom:1px solid var(--bd);padding:11px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:200}
+.logo{width:34px;height:34px;background:linear-gradient(135deg,var(--ac),var(--cy));border-radius:9px;display:grid;place-items:center;font-size:17px}
+.hdr h1{font-size:.95rem;font-weight:700}
+.hdr small{font-size:.64rem;color:var(--mt)}
+.api-bar{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:.7rem;color:var(--mt)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--rd)}
+.dot.on{background:var(--gn);animation:bk 2s infinite}
+@keyframes bk{50%{opacity:.3}}
+nav{display:flex;background:var(--s1);border-bottom:1px solid var(--bd);overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;padding:10px 12px;background:none;border:none;border-bottom:2px solid transparent;color:var(--mt);font-size:.74rem;cursor:pointer;white-space:nowrap;transition:all .2s;font-family:inherit}
+nav button.on{color:var(--cy);border-bottom-color:var(--cy);font-weight:700}
+.panel{display:none;padding:12px;max-width:680px;margin:0 auto}
+.panel.on{display:block}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:13px;margin-bottom:11px}
+.ct{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mt);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.tag{font-size:.61rem;padding:2px 7px;border-radius:20px;text-transform:none;letter-spacing:0;font-weight:600}
+.tp{background:rgba(124,58,237,.18);color:#a78bfa;border:1px solid rgba(124,58,237,.3)}
+.tc{background:rgba(6,182,212,.18);color:#67e8f9;border:1px solid rgba(6,182,212,.3)}
+.tg{background:rgba(16,185,129,.18);color:#6ee7b7;border:1px solid rgba(16,185,129,.3)}
+.ty{background:rgba(245,158,11,.18);color:#fcd34d;border:1px solid rgba(245,158,11,.3)}
+label{display:block;font-size:.75rem;color:var(--mt);margin-bottom:4px;margin-top:9px;font-weight:500}
+label:first-child{margin-top:0}
+input,textarea,select{width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:7px;color:var(--tx);padding:8px 10px;font-size:.83rem;outline:none;transition:border-color .2s;font-family:inherit;-webkit-appearance:none;appearance:none}
+input:focus,textarea:focus,select:focus{border-color:var(--ac)}
+textarea{resize:vertical;min-height:68px}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='[w3.org](http://www.w3.org/2000/svg)' width='10' height='6'%3E%3Cpath fill='%2364748b' d='M5 6 0 0h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:26px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:380px){.g2{grid-template-columns:1fr}}
+.seg{display:flex;background:var(--s2);border:1px solid var(--bd);border-radius:7px;overflow:hidden}
+.seg button{flex:1;padding:8px 5px;background:none;border:none;color:var(--mt);font-size:.76rem;cursor:pointer;transition:all .18s;font-family:inherit;font-weight:500}
+.seg button.on{background:var(--ac);color:#fff;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 15px;border-radius:7px;border:none;font-size:.83rem;font-weight:700;cursor:pointer;transition:all .15s;width:100%;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
+.btn-p{background:linear-gradient(135deg,var(--ac),#5b21b6);color:#fff}
+.btn-g{background:linear-gradient(135deg,#059669,var(--gn));color:#fff}
+.btn-d{background:rgba(239,68,68,.12);color:var(--rd);border:1px solid rgba(239,68,68,.22)}
+.btn-gh{background:var(--s2);color:var(--tx);border:1px solid var(--bd)}
+.btn-sm{padding:5px 10px;font-size:.72rem;width:auto}
+.upa{border:2px dashed var(--bd);border-radius:10px;padding:16px;text-align:center;cursor:pointer;transition:all .2s;position:relative;background:var(--s2)}
+.upa:hover{border-color:var(--ac);background:rgba(124,58,237,.06)}
+.upa input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upa .ui{font-size:1.5rem;margin-bottom:4px}
+.upa p{font-size:.72rem;color:var(--mt)}
+.prev{width:100%;max-height:160px;border-radius:7px;object-fit:cover;margin-top:7px;display:none}
+video.prev{max-height:150px}
+.rw{display:flex;align-items:center;gap:9px}
+input[type=range]{flex:1;accent-color:var(--ac);height:4px;padding:0;border:none;background:transparent}
+.rv{background:var(--s2);border:1px solid var(--bd);border-radius:5px;padding:3px 8px;font-size:.76rem;min-width:42px;text-align:center;color:var(--cy)}
+.pw{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-top:10px;display:none}
+.pb-bg{background:var(--bd);border-radius:20px;height:5px;overflow:hidden;margin:7px 0}
+.pb{height:100%;background:linear-gradient(90deg,var(--ac),var(--cy));border-radius:20px;transition:width .4s;width:0%}
+.pt{font-size:.74rem;color:var(--mt);display:flex;justify-content:space-between;align-items:center}
+.rb{background:var(--s2);border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-top:10px}
+.rb video{width:100%;display:block}
+.ra{padding:9px 11px;display:flex;gap:7px;flex-wrap:wrap}
+.ki{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--s2);border:1px solid var(--bd);border-radius:7px;margin-bottom:6px}
+.ki.ka{border-color:var(--gn);background:rgba(16,185,129,.04)}
+.ki.ke{border-color:var(--rd);opacity:.5}
+.ki-n{font-size:.79rem;font-weight:600;margin-bottom:1px}
+.ki-k{font-size:.66rem;color:var(--mt);font-family:monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}
+.kbdg{font-size:.62rem;font-weight:700;padding:2px 6px;border-radius:20px;flex-shrink:0;margin-left:auto}
+.kba{background:rgba(16,185,129,.18);color:var(--gn)}
+.kbs{background:rgba(100,116,139,.18);color:var(--mt)}
+.kbe{background:rgba(239,68,68,.18);color:var(--rd)}
+.ji{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;background:var(--s2);border:1px solid var(--bd);border-radius:7px;margin-bottom:6px;cursor:pointer}
+.ji:hover{border-color:var(--ac)}
+.ji-t{font-size:.79rem;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ji-m{font-size:.67rem;color:var(--mt)}
+.jst{font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:20px;flex-shrink:0}
+.jp{background:rgba(245,158,11,.18);color:var(--yw)}
+.jr{background:rgba(6,182,212,.18);color:var(--cy)}
+.jd{background:rgba(16,185,129,.18);color:var(--gn)}
+.jf{background:rgba(239,68,68,.18);color:var(--rd)}
+.toast-c{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:6px;pointer-events:none;width:calc(100% - 24px);max-width:360px}
+.toast{padding:9px 13px;border-radius:7px;font-size:.77rem;font-weight:500;opacity:0;transform:translateY(12px);transition:all .25s;border:1px solid transparent}
+.toast.show{opacity:1;transform:translateY(0)}
+.ts{background:#0a1f17;border-color:var(--gn);color:var(--gn)}
+.te{background:#200d0d;border-color:var(--rd);color:var(--rd)}
+.ti{background:#10102a;border-color:var(--ac);color:#a78bfa}
+.tw{background:#201508;border-color:var(--yw);color:var(--yw)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hint{font-size:.7rem;color:var(--mt);margin-top:4px;line-height:1.5}
+.hr{height:1px;background:var(--bd);margin:10px 0}
+.empty{text-align:center;padding:30px 14px;color:var(--mt);font-size:.8rem}
+.ib{background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.2);border-radius:7px;padding:9px 11px;font-size:.75rem;color:var(--mt);line-height:1.6;margin-bottom:10px}
+.ib strong{color:var(--cy)}
+.fb{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="logo">🎬</div>
+  <div><h1>Kling AI Studio</h1><small>Magnifice API</small></div>
+  <div class="api-bar"><div class="dot" id="gDot"></div><span id="gTxt">0 key</span></div>
+</div>
+
+<nav>
+  <button class="on" onclick="goTab('t2v',this)">✍️ Text→Video</button>
+  <button onclick="goTab('i2v',this)">🖼️ Image→Video</button>
+  <button onclick="goTab('mc',this)">🎮 Motion</button>
+  <button onclick="goTab('jobs',this)">📋 Jobs</button>
+  <button onclick="goTab('keys',this)">🔑 Keys</button>
+  <button onclick="goTab('tg',this)">✈️ Telegram</button>
+</nav>
+
+<!-- TEXT TO VIDEO -->
+<div class="panel on" id="panel-t2v">
+  <div class="card">
+    <div class="ct">🤖 Model & Durasi</div>
+    <div class="seg" id="s-t2v"><button class="on" data-v="kling-v2-6">⚡ Kling 2.6</button><button data-v="kling-v1-6-pro">💎 Kling Pro</button></div>
+    <div class="g2" style="margin-top:9px">
+      <div><label>Durasi (maks 15s)</label><select id="t2v-dur"><option value="5">5 detik</option><option value="10">10 detik</option><option value="15" selected>15 detik</option></select></div>
+      <div><label>Rasio Video</label><select id="t2v-ar"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option><option value="4:3">4:3</option><option value="3:4">3:4</option><option value="21:9">21:9</option></select></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">✍️ Prompt</div>
+    <label>Prompt *</label><textarea id="t2v-pr" placeholder="Cinematic ocean waves at golden hour, slow motion 4K..."></textarea>
+    <label>Negative Prompt</label><textarea id="t2v-np" style="min-height:50px" placeholder="blurry, distorted..."></textarea>
+    <label>CFG Scale</label>
+    <div class="rw"><input type="range" id="t2v-cfg" min="0" max="1" step="0.05" value="0.5" oninput="this.nextElementSibling.textContent=parseFloat(this.value).toFixed(2)"><div class="rv">0.50</div></div>
+    <label>Camera Movement</label>
+    <select id="t2v-cam"><option value="">Auto</option><option value="zoom_in">Zoom In</option><option value="zoom_out">Zoom Out</option><option value="pan_left">Pan Left</option><option value="pan_right">Pan Right</option><option value="tilt_up">Tilt Up</option><option value="tilt_down">Tilt Down</option></select>
+  </div>
+  <button class="btn btn-p" id="t2v-btn" onclick="genT2V()">🚀 Generate Text to Video</button>
+  <div class="pw" id="t2v-pw"><div class="pt"><span id="t2v-pt">Memproses...</span><span class="spin"></span></div><div class="pb-bg"><div class="pb" id="t2v-pb"></div></div><div style="font-size:.67rem;color:var(--mt)" id="t2v-tid"></div></div>
+  <div id="t2v-res"></div>
+</div>
+
+<!-- IMAGE TO VIDEO -->
+<div class="panel" id="panel-i2v">
+  <div class="card">
+    <div class="ct">🤖 Model & Durasi</div>
+    <div class="seg" id="s-i2v"><button class="on" data-v="kling-v2-6">⚡ Kling 2.6</button><button data-v="kling-v1-6-pro">💎 Kling Pro</button></div>
+    <div class="g2" style="margin-top:9px">
+      <div><label>Durasi (maks 15s)</label><select id="i2v-dur"><option value="5">5 detik</option><option value="10">10 detik</option><option value="15" selected>15 detik</option></select></div>
+      <div><label>Rasio Video</label><select id="i2v-ar"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option><option value="4:3">4:3</option><option value="3:4">3:4</option><option value="21:9">21:9</option></select></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">🖼️ Gambar Input</div>
+    <div class="upa" id="i2v-upa"><input type="file" accept="image/*" onchange="pickImg(event,'i2v-prev','i2v-upa')"><div class="ui">📁</div><p>Tap upload gambar</p><p>JPG/PNG/WEBP max 10MB</p></div>
+    <img id="i2v-prev" class="prev">
+    <label>Atau URL Gambar</label><input type="url" id="i2v-url" placeholder="https://...">
+    <label style="margin-top:10px">Tail Image (opsional)</label>
+    <div class="upa" style="padding:10px" id="i2v-tail-upa"><input type="file" accept="image/*" onchange="pickImg(event,'i2v-tail-prev','i2v-tail-upa')"><p>Upload tail image (frame akhir)</p></div>
+    <img id="i2v-tail-prev" class="prev">
+  </div>
+  <div class="card">
+    <div class="ct">✍️ Prompt</div>
+    <label>Deskripsi Gerakan *</label><textarea id="i2v-pr" placeholder="The character slowly turns and smiles..."></textarea>
+    <label>Negative Prompt</label><textarea id="i2v-np" style="min-height:50px" placeholder="blurry, distorted..."></textarea>
+    <label>CFG Scale</label>
+    <div class="rw"><input type="range" id="i2v-cfg" min="0" max="1" step="0.05" value="0.5" oninput="this.nextElementSibling.textContent=parseFloat(this.value).toFixed(2)"><div class="rv">0.50</div></div>
+  </div>
+  <button class="btn btn-p" id="i2v-btn" onclick="genI2V()">🚀 Generate Image to Video</button>
+  <div class="pw" id="i2v-pw"><div class="pt"><span id="i2v-pt">Memproses...</span><span class="spin"></span></div><div class="pb-bg"><div class="pb" id="i2v-pb"></div></div><div style="font-size:.67rem;color:var(--mt)" id="i2v-tid"></div></div>
+  <div id="i2v-res"></div>
+</div>
+
+<!-- MOTION CONTROL -->
+<div class="panel" id="panel-mc">
+  <div class="ib"><strong>Motion Control</strong> — Upload gambar subjek + video referensi gerak. AI terapkan pola gerakan video ke gambar kamu. Maks <strong>30 detik</strong>.</div>
+  <div class="card">
+    <div class="ct">🤖 Model <span class="tag ty">Maks 30 detik</span></div>
+    <div class="seg" id="s-mc"><button class="on" data-v="kling-v3">🚀 Kling 3.0</button><button data-v="kling-v2-6">⚡ Kling 2.6</button></div>
+    <div class="g2" style="margin-top:9px">
+      <div><label>Durasi (maks 30s)</label><select id="mc-dur"><option value="5">5s</option><option value="10">10s</option><option value="15">15s</option><option value="20">20s</option><option value="25">25s</option><option value="30" selected>30s</option></select></div>
+      <div><label>Rasio Video</label><select id="mc-ar"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option><option value="4:3">4:3</option><option value="3:4">3:4</option><option value="21:9">21:9</option></select></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">📁 Reference Files</div>
+    <div class="g2">
+      <div>
+        <label>🖼️ Gambar Subjek *</label>
+        <div class="upa" id="mc-img-upa"><input type="file" accept="image/*" onchange="pickImg(event,'mc-img-prev','mc-img-upa')"><div class="ui">🖼️</div><p style="font-size:.7rem">Upload gambar</p></div>
+        <img id="mc-img-prev" class="prev">
+        <label>URL Gambar</label><input type="url" id="mc-img-url" placeholder="https://...">
+      </div>
+      <div>
+        <label>🎥 Video Referensi</label>
+        <div class="upa" id="mc-vid-upa"><input type="file" accept="video/*" onchange="pickVid(event,'mc-vid-prev','mc-vid-upa')"><div class="ui">🎥</div><p style="font-size:.7rem">Upload video</p></div>
+        <video id="mc-vid-prev" class="prev" controls muted playsinline></video>
+        <label>URL Video</label><input type="url" id="mc-vid-url" placeholder="https://...">
+      </div>
+    </div>
+    <label>Prompt (opsional)</label><textarea id="mc-pr" style="min-height:55px" placeholder="Tambahan deskripsi gaya atau gerakan..."></textarea>
+  </div>
+  <button class="btn btn-p" id="mc-btn" onclick="genMC()">🎮 Generate Motion Control</button>
+  <div class="pw" id="mc-pw"><div class="pt"><span id="mc-pt">Memproses...</span><span class="spin"></span></div><div class="pb-bg"><div class="pb" id="mc-pb"></div></div><div style="font-size:.67rem;color:var(--mt)" id="mc-tid"></div></div>
+  <div id="mc-res"></div>
+</div>
+
+<!-- JOBS -->
+<div class="panel" id="panel-jobs">
+  <div class="fb"><div style="font-weight:700;font-size:.9rem">📋 Jobs</div><div style="display:flex;gap:6px"><button class="btn btn-gh btn-sm" onclick="refreshAllJobs()">🔄 Refresh</button><button class="btn btn-d btn-sm" onclick="clearJobs()">🗑️ Clear</button></div></div>
+  <div id="jobs-list"><div class="empty">Belum ada job 🎬</div></div>
+</div>
+
+<!-- API KEYS -->
+<div class="panel" id="panel-keys">
+  <div class="card">
+    <div class="ct">➕ Tambah API Key</div>
+    <label>Nama Label</label><input type="text" id="k-name" placeholder="Key #1 (opsional)">
+    <label>API Key / Token Magnifice</label><input type="password" id="k-val" placeholder="sk-xxxxxxxx atau token magnifice">
+    <p class="hint">Token didapat dari dashboard Magnifice. Format: sk-... atau bearer token.</p>
+    <div class="g2" style="margin-top:10px">
+      <button class="btn btn-p" onclick="addKey()">➕ Tambah</button>
+      
